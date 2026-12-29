@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коза</title>
+<style>
+  body { margin:0; font-family:system-ui,sans-serif; background:#111; color:#eee;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  h1 { font-size:1.4rem; margin:20px 0 4px; }
+  .count { opacity:.6; margin-bottom:16px; font-size:.9rem; }
+  .stage { position:relative; width:min(92vw,560px); aspect-ratio:3/4; background:#000;
+           display:flex; align-items:center; justify-content:center; border-radius:12px; overflow:hidden; }
+  .stage img { max-width:100%; max-height:100%; object-fit:contain; }
+  .caption { margin:12px 0; min-height:1.4em; text-align:center; }
+  .nav { display:flex; gap:16px; }
+  button { font-size:1.6rem; padding:8px 22px; border:0; border-radius:10px;
+           background:#333; color:#fff; cursor:pointer; }
+  button:disabled { opacity:.3; cursor:default; }
+</style>
+</head>
+<body>
+<h1>Коза</h1>
+<div class="count" id="counter"></div>
+<div class="stage"><img id="photo" alt=""></div>
+<div class="caption" id="caption"></div>
+<div class="nav">
+  <button id="prev" aria-label="назад">&larr;</button>
+  <button id="next" aria-label="вперёд">&rarr;</button>
+</div>
+<script>
+  const SLUG = "goat";
+  const FILES = ["Гаев Алексей Сергеевич.jpg", "Гущина Татьяна Николаевна.jpg", "Извекова Мария Владимировна.jpg", "Косова Марина Иосифовна.jpg", "Курбатова Ангелина Аркадьевна.jpg", "Чекенева Евгения Валерьевна.jpg"];
+  let i = 0;
+  const img = document.getElementById('photo');
+  function show() {
+    if (!FILES.length) { img.removeAttribute('src'); return; }
+    const f = FILES[i];
+    img.src = 'photos/' + SLUG + '/' + encodeURIComponent(f);
+    img.alt = f.replace(/\.jpg$/, '');
+    document.getElementById('caption').textContent = f.replace(/\.jpg$/, '');
+    document.getElementById('counter').textContent = (i + 1) + ' / ' + FILES.length;
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === FILES.length - 1;
+  }
+  document.getElementById('prev').onclick = () => { if (i > 0) { i--; show(); } };
+  document.getElementById('next').onclick = () => { if (i < FILES.length - 1) { i++; show(); } };
+  let x0 = null;
+  img.parentElement.addEventListener('touchstart', e => x0 = e.touches[0].clientX);
+  img.parentElement.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (dx < -40) document.getElementById('next').click();
+    if (dx > 40) document.getElementById('prev').click();
+  });
+  show();
+</script>
+</body>
+</html>
