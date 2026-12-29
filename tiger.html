@@ -30,15 +30,21 @@
 </div>
 <script>
   const SLUG = "tiger";
-  const FILES = ["Барашкин Дмитрий Михайлович.jpg", "Берсенева Наталья Александровна.jpg", "Мартынова Татьяна Александровна.jpg", "Михайлева Татьяна Владимировна.jpg", "Присяжнюк Светлана Романовна.jpg", "Пряничникова Наталья Юрьевна.jpg", "Стрекотина Ольга Владимировна.jpg", "Фаисканова Светлана Федоровна.jpg"];
+  const FILES = ["Барашкин Дмитрий Михайлович", "Берсенева Наталья Александровна", "Мартынова Татьяна Александровна", "Михайлева Татьяна Владимировна", "Присяжнюк Светлана Романовна", "Пряничникова Наталья Юрьевна", "Стрекотина Ольга Владимировна", "Фаисканова Светлана Федоровна"];
+  const EXTS = ['jpg', 'JPG', 'jpeg', 'png', 'PNG'];
   let i = 0;
   const img = document.getElementById('photo');
+  function load(name, k) {
+    if (k >= EXTS.length) { img.removeAttribute('src'); return; }
+    img.onerror = () => load(name, k + 1);
+    img.src = 'photos/' + SLUG + '/' + encodeURIComponent(name) + '.' + EXTS[k];
+  }
   function show() {
     if (!FILES.length) { img.removeAttribute('src'); return; }
-    const f = FILES[i];
-    img.src = 'photos/' + SLUG + '/' + encodeURIComponent(f);
-    img.alt = f.replace(/\.jpg$/, '');
-    document.getElementById('caption').textContent = f.replace(/\.jpg$/, '');
+    const name = FILES[i];
+    load(name, 0);
+    img.alt = name;
+    document.getElementById('caption').textContent = name;
     document.getElementById('counter').textContent = (i + 1) + ' / ' + FILES.length;
     document.getElementById('prev').disabled = i === 0;
     document.getElementById('next').disabled = i === FILES.length - 1;

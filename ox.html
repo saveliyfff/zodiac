@@ -30,15 +30,21 @@
 </div>
 <script>
   const SLUG = "ox";
-  const FILES = ["Василика Ольга Евгеньевна.jpg", "Гончаров Александр Матвеевич.jpg", "Гончарова Екатерина Евгеньевна.jpg", "Дергунова Галина Сергеевна.jpg", "Зотов Михаил Сергеевич.jpg", "Коновалова Валентина Васильевна.jpg", "Кудрявцева Ольга Михайловна.jpg", "Марычева Лариса Валерьевна.jpg", "Морозова Татьяна Наумовна.jpg", "Ставров Владислав Сергеевич.jpg", "Хадыкина Ольга Анатольевна.jpg", "Чеснокова Ольга Эдуардовна.jpg"];
+  const FILES = ["Василика Ольга Евгеньевна", "Гончаров Александр Матвеевич", "Гончарова Екатерина Евгеньевна", "Дергунова Галина Сергеевна", "Зотов Михаил Сергеевич", "Коновалова Валентина Васильевна", "Кудрявцева Ольга Михайловна", "Марычева Лариса Валерьевна", "Морозова Татьяна Наумовна", "Ставров Владислав Сергеевич", "Хадыкина Ольга Анатольевна", "Чеснокова Ольга Эдуардовна"];
+  const EXTS = ['jpg', 'JPG', 'jpeg', 'png', 'PNG'];
   let i = 0;
   const img = document.getElementById('photo');
+  function load(name, k) {
+    if (k >= EXTS.length) { img.removeAttribute('src'); return; }
+    img.onerror = () => load(name, k + 1);
+    img.src = 'photos/' + SLUG + '/' + encodeURIComponent(name) + '.' + EXTS[k];
+  }
   function show() {
     if (!FILES.length) { img.removeAttribute('src'); return; }
-    const f = FILES[i];
-    img.src = 'photos/' + SLUG + '/' + encodeURIComponent(f);
-    img.alt = f.replace(/\.jpg$/, '');
-    document.getElementById('caption').textContent = f.replace(/\.jpg$/, '');
+    const name = FILES[i];
+    load(name, 0);
+    img.alt = name;
+    document.getElementById('caption').textContent = name;
     document.getElementById('counter').textContent = (i + 1) + ' / ' + FILES.length;
     document.getElementById('prev').disabled = i === 0;
     document.getElementById('next').disabled = i === FILES.length - 1;

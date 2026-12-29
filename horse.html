@@ -30,15 +30,21 @@
 </div>
 <script>
   const SLUG = "horse";
-  const FILES = ["Валяева Елена Алексеевна.jpg", "Коптелова Кристина Юрьевна.jpg", "Никифорова Ольга Вячеславовна.jpg", "Окс Ольга Викторовна.jpg", "Щеплыгина Наталья Леонидовна.jpg"];
+  const FILES = ["Валяева Елена Алексеевна", "Коптелова Кристина Юрьевна", "Никифорова Ольга Вячеславовна", "Окс Ольга Викторовна", "Щеплыгина Наталья Леонидовна"];
+  const EXTS = ['jpg', 'JPG', 'jpeg', 'png', 'PNG'];
   let i = 0;
   const img = document.getElementById('photo');
+  function load(name, k) {
+    if (k >= EXTS.length) { img.removeAttribute('src'); return; }
+    img.onerror = () => load(name, k + 1);
+    img.src = 'photos/' + SLUG + '/' + encodeURIComponent(name) + '.' + EXTS[k];
+  }
   function show() {
     if (!FILES.length) { img.removeAttribute('src'); return; }
-    const f = FILES[i];
-    img.src = 'photos/' + SLUG + '/' + encodeURIComponent(f);
-    img.alt = f.replace(/\.jpg$/, '');
-    document.getElementById('caption').textContent = f.replace(/\.jpg$/, '');
+    const name = FILES[i];
+    load(name, 0);
+    img.alt = name;
+    document.getElementById('caption').textContent = name;
     document.getElementById('counter').textContent = (i + 1) + ' / ' + FILES.length;
     document.getElementById('prev').disabled = i === 0;
     document.getElementById('next').disabled = i === FILES.length - 1;
